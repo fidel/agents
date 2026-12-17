@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECK TITLE</title>
+<style>
+:root{
+  --bg:#eef2f6;--panel:#fff;--fg:#0f1b2a;--mut:#5a6b7d;--line:#dfe5ec;--soft:#f3f6f9;
+  --c2:#1597a8;--c1:#0e7c6b;--accent:#1597a8;--ok:#15803d;--warn:#d97706;--bad:#dc2626;--off:#cbd5e1;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#08121c;--panel:#111f2e;--fg:#e8eef5;--mut:#93a4b6;--line:#22344a;--soft:#162638;
+    --c2:#35c3d2;--c1:#3fbf9f;--accent:#35c3d2;--ok:#4ade80;--warn:#f59e0b;--bad:#f87171;--off:#2b3d52;}
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.deck{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 16px 80px}
+.slide{width:min(1120px,100%);aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:52px 64px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.slide .no{position:absolute;right:28px;bottom:20px;font:600 13px ui-monospace,Menlo,monospace;color:var(--mut)}
+.kicker{font:700 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h1{font-size:46px;line-height:1.1;margin:0 0 18px;letter-spacing:-.015em}
+h2{font-size:34px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.lead{font-size:20px;color:var(--mut);margin:0 0 26px;max-width:62ch}
+.title{justify-content:center;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 12%,var(--panel)),color-mix(in srgb,var(--c2) 12%,var(--panel)))}
+.title .meta{color:var(--mut);font-size:17px;margin-top:22px}
+.title h1 span.c1{color:var(--c1)} .title h1 span.c2{color:var(--c2)}
+
+.tldr{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;flex:1;align-items:center}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--soft);display:flex;flex-direction:column;gap:10px}
+.card .tag{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+.card h3{margin:0;font-size:23px;line-height:1.25}
+.card p{margin:0;font-size:17px;color:var(--mut)}
+.card.a{border-top:5px solid var(--accent)} .card.a .tag{color:var(--accent)}
+.card.b{border-top:5px solid var(--warn)} .card.b .tag{color:var(--warn)}
+.card.c{border-top:5px solid var(--ok)} .card.c .tag{color:var(--ok)}
+
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;flex:1}
+.big{font-size:96px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--accent)}
+.big small{font-size:28px;font-weight:600;color:var(--mut);letter-spacing:0}
+.bigcap{font-size:19px;color:var(--mut);margin-top:10px;max-width:30ch}
+.facts{display:flex;flex-direction:column;gap:14px;margin-top:26px}
+.facts div{font-size:17px}
+.facts b{color:var(--fg)}
+
+.bars{display:flex;flex-direction:column;gap:11px}
+.bar{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:center;font-size:14.5px}
+.bar .track{height:22px;border-radius:6px;background:var(--off);overflow:hidden;display:flex}
+.bar .on{background:var(--accent)}
+.bar .lbl{color:var(--mut);text-align:right}
+.legend{display:flex;gap:18px;font-size:14px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.unseen{margin-top:16px;font-size:15px;color:var(--mut)}
+.unseen b{color:var(--fg)}
+
+.arch{flex:1;display:grid;grid-template-columns:1fr 160px 1fr;gap:0;align-items:stretch}
+.app{border:2px solid;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.app.c1{border-color:var(--c1)} .app.c2{border-color:var(--c2)}
+.app h3{margin:0;font-size:19px} .app.c1 h3{color:var(--c1)} .app.c2 h3{color:var(--c2)}
+.blob{flex:1;position:relative;min-height:170px}
+.blob span{position:absolute;border-radius:50%;opacity:.22}
+.app.c1 .blob span{background:var(--c1)} .app.c2 .blob span{background:var(--c2)}
+.blob em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-style:normal;font-size:14.5px;font-weight:600;padding:0 20px}
+.bridge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:13.5px;color:var(--mut)}
+.bridge .pipe{border:2px solid var(--ok);color:var(--ok);font-weight:700;border-radius:10px;padding:8px 10px;font-size:13px;background:var(--panel)}
+.bridge .arrows{font-size:26px;color:var(--ok);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.stat{border-left:4px solid var(--line);padding:4px 0 4px 14px}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{font-size:14.5px;color:var(--mut)}
+.stat.r{border-color:var(--warn)} .stat.r b{color:var(--warn)}
+.stat.w{border-color:var(--ok)} .stat.w b{color:var(--ok)}
+.stat.l{border-color:var(--bad)} .stat.l b{color:var(--bad)}
+
+.ladder{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+.rung{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:var(--soft)}
+.rung .n{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--panel)}
+.rung:nth-child(1) .n{background:var(--bad)} .rung:nth-child(2) .n{background:var(--warn)} .rung:nth-child(3) .n{background:var(--accent)}
+.rung h3{margin:0 0 4px;font-size:20px}
+.rung p{margin:0;font-size:15.5px;color:var(--mut)}
+.calm{margin-top:14px;font-size:16px;color:var(--ok);font-weight:600}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;flex:1;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--soft);counter-increment:s;display:flex;flex-direction:column;gap:8px}
+.step::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--panel);font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h3{margin:0;font-size:18px;line-height:1.25}
+.step p{margin:0;font-size:14.5px;color:var(--mut)}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;align-content:center}
+.q{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:18px 20px;background:var(--soft);font-size:18px}
+.q small{display:block;color:var(--mut);font-size:14.5px;margin-top:6px}
+
+.hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);font-size:13px;color:var(--mut);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+body.present .deck{height:100vh;justify-content:center;padding:2vh 2vw}
+body.present .slide{display:none;width:min(96vw,170vh)}
+body.present .slide.active{display:flex}
+
+@media (max-width:820px){
+  .slide{aspect-ratio:auto;padding:30px 24px 44px}
+  h1{font-size:32px} h2{font-size:26px}
+  .tldr,.split,.steps,.qs,.stats{grid-template-columns:1fr}
+  .arch{grid-template-columns:1fr} .bridge{flex-direction:row;padding:14px 0}
+  .bar{grid-template-columns:120px 1fr}
+  .big{font-size:68px}
+  .hint{display:none}
+}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff}
+  .deck{padding:0;gap:0}
+  .slide{width:1280px;height:720px;aspect-ratio:auto;border:0;border-radius:0;page-break-after:always;break-after:page}
+  .hint{display:none}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- Layouts: title · three cards · big number + facts/bars · two systems + bridge + stats · ladder · steps · questions.
+     Keep 5–10 slides. Each slide: kicker, one-line H2 that states the point, one visual. Renumber .no when you add slides. -->
+
+<section class="slide title">
+  <div class="kicker">CONTEXT · MONTH YEAR</div>
+  <h1><span class="c1">Thing one</span> and <span class="c2">thing two</span>:<br>what the evidence tells us</h1>
+  <p class="lead">One sentence on what was examined and why.</p>
+  <div class="meta">Author · prepared for READER</div>
+  <div class="no">1</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">In one slide</div>
+  <h2>Three takeaways</h2>
+  <div class="tldr">
+    <div class="card a"><div class="tag">Topic A</div><h3>Takeaway stated as a claim</h3><p>One or two sentences with the key number.</p></div>
+    <div class="card b"><div class="tag">Topic B</div><h3>Takeaway stated as a claim</h3><p>One or two sentences with the key number.</p></div>
+    <div class="card c"><div class="tag">Topic C</div><h3>Takeaway stated as a claim</h3><p>One or two sentences with the key number.</p></div>
+  </div>
+  <div class="no">2</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">1 · Topic A</div>
+  <h2>The point of this slide in one line</h2>
+  <div class="split">
+    <div>
+      <div class="big">13%<small> of N</small></div>
+      <div class="bigcap">what the big number measures</div>
+      <div class="facts">
+        <div><b>Fact</b> with its number</div>
+        <div><b>Fact</b> with its number</div>
+      </div>
+    </div>
+    <div>
+      <div class="bars" id="bars"></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>what the bar shows</span></div>
+    </div>
+  </div>
+  <div class="no">3</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">2 · Topic B</div>
+  <h2>Two systems and the line between them</h2>
+  <div class="arch">
+    <div class="app c1"><h3>System one</h3><div class="blob"><span style="width:46%;height:72%;left:6%;top:6%"></span><span style="width:40%;height:64%;left:32%;top:22%"></span><em>What is inside</em></div></div>
+    <div class="bridge"><div class="pipe">The contract</div><div class="arrows">⇄</div><div>how they talk</div></div>
+    <div class="app c2"><h3>System two</h3><div class="blob"><span style="width:44%;height:70%;left:4%;top:10%"></span><span style="width:42%;height:66%;left:28%;top:2%"></span><em>What is inside</em></div></div>
+  </div>
+  <div class="stats">
+    <div class="stat r"><b>71%</b><span>what it measures</span></div>
+    <div class="stat w"><b>Rare</b><span>what it measures</span></div>
+    <div class="stat l"><b>55 files</b><span>what it measures</span></div>
+  </div>
+  <div class="no">4</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">3 · Topic C</div>
+  <h2>What breaks first, in order</h2>
+  <div class="ladder">
+    <div class="rung"><div class="n">1</div><div><h3>First limit</h3><p>Why it is first, with the number.</p></div></div>
+    <div class="rung"><div class="n">2</div><div><h3>Second limit</h3><p>Why, with the number.</p></div></div>
+    <div class="rung"><div class="n">3</div><div><h3>Third limit</h3><p>Why, with the number.</p></div></div>
+  </div>
+  <div class="calm">A sentence of perspective, if true.</div>
+  <div class="no">5</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Proposal</div>
+  <h2>Suggested next steps</h2>
+  <div class="steps">
+    <div class="step"><h3>Step</h3><p>What and why.</p></div>
+    <div class="step"><h3>Step</h3><p>What and why.</p></div>
+    <div class="step"><h3>Step</h3><p>What and why.</p></div>
+    <div class="step"><h3>Step</h3><p>What and why.</p></div>
+  </div>
+  <div class="no">6</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">For discussion</div>
+  <h2>Questions we'd like your view on</h2>
+  <div class="qs">
+    <div class="q">Question?<small>Why it matters.</small></div>
+    <div class="q">Question?<small>Why it matters.</small></div>
+    <div class="q">Question?<small>Why it matters.</small></div>
+    <div class="q">Question?<small>Why it matters.</small></div>
+  </div>
+  <div class="no">7</div>
+</section>
+
+</div>
+<div class="hint">Press P for presentation mode · ← → to move</div>
+<script>
+// Data from the evidence JSON. [label, share 0–100]
+const BARS = [["Area one", 24], ["Area two", 13], ["Area three", 8]];
+document.getElementById("bars").innerHTML = BARS.map(([l, v]) =>
+  `<div class="bar"><span class="lbl">${l}</span><div class="track"><i class="on" style="width:${v}%"></i></div></div>`).join("");
+
+const slides = [...document.querySelectorAll(".slide")];
+let i = 0;
+const show = n => { i = Math.max(0, Math.min(slides.length - 1, n)); slides.forEach((s, k) => s.classList.toggle("active", k === i)); };
+document.addEventListener("keydown", e => {
+  if (e.key === "p" || e.key === "P") { document.body.classList.toggle("present"); show(i); }
+  if (!document.body.classList.contains("present")) return;
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(i + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  if (e.key === "Escape") document.body.classList.remove("present");
+});
+show(0);
+</script>
+</body>
+</html>
